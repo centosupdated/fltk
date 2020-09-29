@@ -2,7 +2,7 @@
 Summary:    C++ user interface toolkit
 Name:       fltk
 Version:    1.3.4
-Release:    1%{?dist}
+Release:    2%{?dist}
 
 # see COPYING (or http://www.fltk.org/COPYING.php ) for exceptions details
 License:    LGPLv2+ with exceptions
@@ -164,6 +164,10 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &> /dev/null || :
 
 
 %changelog
+* Thu Feb 20 2020 Jan Grulich <jgrulich@redhat.com> - 1.3.4-2
+- Do not drop linker flags for main library when --use-xxx option is used
+  Resolves: bz#1510482
+
 * Wed Feb 22 2017 Jan Grulich <jgrulich@redhat.com> - 1.3.4-1
 - Re-base to 1.3.4 (+ sync with Fedora)
 
