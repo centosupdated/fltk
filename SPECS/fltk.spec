@@ -5,8 +5,8 @@
 
 Summary:	C++ user interface toolkit
 Name:		fltk
-Version:	1.3.6
-Release:	2%{?dist}
+Version:	1.3.8
+Release:	1%{?dist}
 
 # see COPYING (or http://www.fltk.org/COPYING.php ) for exceptions details
 License:	LGPLv2+ with exceptions	
@@ -33,10 +33,10 @@ BuildRequires: texlive-latex
 #BuildRequires: texlive-epstopdf
 BuildRequires: pkgconfig(libjpeg)
 BuildRequires: pkgconfig(libpng)
-BuildRequires: pkgconfig(gl) pkgconfig(glu) 
+BuildRequires: pkgconfig(gl) pkgconfig(glu)
 BuildRequires: pkgconfig(ice)
-BuildRequires: pkgconfig(sm) 
-BuildRequires: pkgconfig(xext) pkgconfig(xinerama) pkgconfig(xft) pkgconfig(xt) pkgconfig(x11) 
+BuildRequires: pkgconfig(sm)
+BuildRequires: pkgconfig(xext) pkgconfig(xinerama) pkgconfig(xft) pkgconfig(xt) pkgconfig(x11)
 BuildRequires: pkgconfig(xcursor)
 BuildRequires: pkgconfig(xproto)
 BuildRequires: pkgconfig(zlib)
@@ -151,6 +151,10 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/fluid.desktop
 
 
 %changelog
+* Fri Dec 17 2021 Jan Grulich <jgrulich@redhat.com> - 1.3.8-1
+- 1.3.8
+  Resolves: bz#2025415
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.3.6-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
