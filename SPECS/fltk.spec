@@ -2,7 +2,7 @@
 Summary:    C++ user interface toolkit
 Name:       fltk
 Version:    1.3.4
-Release:    2%{?dist}
+Release:    3%{?dist}
 
 # see COPYING (or http://www.fltk.org/COPYING.php ) for exceptions details
 License:    LGPLv2+ with exceptions
@@ -13,6 +13,8 @@ Source1:    fltk-config.sh
 ## FIXME/TODO: upstream these asap -- Rex
 Patch1:     fltk-1.3.4-fltk_config.patch
 Patch2:     fltk-1.3.4-fluid.patch
+Patch3:     fltk-1.3.4-fix-segfault-if-using-very-large-selections.patch
+Patch4:     fltk-1.3.4-improve-x11-selection-data-transfer-protocol.patch
 
 BuildRequires: desktop-file-utils
 BuildRequires: libjpeg-devel
@@ -61,6 +63,8 @@ Requires: %{name}-devel
 
 %patch1 -p1 -b .fltk_config
 %patch2 -p1 -b .fluid
+%patch3 -p1 -b .fix-segfault-if-using-very-large-selections
+%patch4 -p1 -b .improve-x11-selection-data-transfer-protocol
 
 # verbose build output
 sed -i.silent '\,^.SILENT:,d' makeinclude.in
@@ -164,6 +168,10 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &> /dev/null || :
 
 
 %changelog
+* Mon Jul 11 2022 Jan Grulich <jgrulich@redhat.com> - 1.3.4-3
+- Fix segfault if using very large selections
+  Resolves: bz#1999819
+
 * Thu Feb 20 2020 Jan Grulich <jgrulich@redhat.com> - 1.3.4-2
 - Do not drop linker flags for main library when --use-xxx option is used
   Resolves: bz#1510482
